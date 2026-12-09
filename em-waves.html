@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>EM Waves — Flatrim Dreshaj</title>
+  <title>EM Waves · Flatrim Dreshaj</title>
   <link rel="preload" href="fonts/cmu-serif-500-roman.woff2" as="font" type="font/woff2" crossorigin />
   <link rel="stylesheet" href="fonts/fonts.css" />
   <link rel="icon" href="favicon.svg" type="image/svg+xml" />
@@ -75,7 +75,7 @@
     .prose strong{color:#7aaccc;font-weight:500;}
     .prose ul{list-style:none;margin-bottom:1rem;}
     .prose ul li{font-size:13px;color:#3a5a7a;padding:.22rem 0 .22rem 1.2rem;position:relative;line-height:1.65;}
-    .prose ul li::before{content:'—';position:absolute;left:0;color:var(--accent);font-family:var(--mono);font-size:10px;}
+    .prose ul li::before{content:'–';position:absolute;left:0;color:var(--accent);font-family:var(--mono);font-size:10px;}
 
     /* math block */
     .mathblock{background:#060810;border:1px solid var(--border);border-left:2px solid var(--accent);padding:1.1rem 1.5rem;margin:1.25rem 0;overflow-x:auto;}
@@ -130,8 +130,8 @@
 
   <div class="page-head">
     <div class="page-eyebrow">Wave Propagation &amp; EM Theory</div>
-    <h1>Electromagnetic Waves —<br><em>from Maxwell to lossy media</em></h1>
-    <p class="page-sub">Notes from EE Wave Propagation &amp; Transmission Lines at Iowa State. Covers Maxwell's equations through plane waves, lossy media, and boundary conditions — the physics behind every RF system.</p>
+    <h1>Electromagnetic Waves:<br><em>from Maxwell to lossy media</em></h1>
+    <p class="page-sub">Notes from EE Wave Propagation &amp; Transmission Lines at Iowa State. Covers Maxwell's equations through plane waves, lossy media, and boundary conditions: the physics behind every RF system.</p>
     <div class="toc">
       <a class="toc-item" href="#maxwells">01 Maxwell's Equations</a>
       <a class="toc-item" href="#materials">02 Material Properties</a>
@@ -148,15 +148,15 @@
   <div class="topic open" id="t1">
     <div class="topic-header" onclick="toggle(this)">
       <div>
-        <div class="topic-num">01 — Foundation</div>
+        <div class="topic-num">01 · Foundation</div>
         <div class="topic-title">Maxwell's Equations</div>
-        <div class="topic-preview">Four coupled PDEs governing all classical electrodynamics — Faraday, Ampere, Gauss, and Gauss for magnetism.</div>
+        <div class="topic-preview">Four coupled PDEs governing all classical electrodynamics: Faraday, Ampere, Gauss, and Gauss for magnetism.</div>
       </div>
       <div class="tarr">→</div>
     </div>
     <div class="topic-body">
       <div class="topic-inner">
-        <div class="viz" id="viz-maxwell"><canvas id="c-maxwell" height="160"></canvas><div class="viz-label">E and H field — mutually generating, TEM wave propagation</div></div>
+        <div class="viz" id="viz-maxwell"><canvas id="c-maxwell" height="160"></canvas><div class="viz-label">E and H field: mutually generating, TEM wave propagation</div></div>
 
         <div class="prose">
           <h3>The four equations</h3>
@@ -169,18 +169,18 @@
             <tr><td>Faraday</td><td>$\nabla \times \mathbf{E} = -\dfrac{\partial \mathbf{B}}{\partial t}$</td><td>Time-varying B produces E</td></tr>
             <tr><td>Ampere (generalized)</td><td>$\nabla \times \mathbf{H} = \mathbf{J} + \dfrac{\partial \mathbf{D}}{\partial t}$</td><td>Currents and time-varying D produce H</td></tr>
             <tr><td>Gauss (electric)</td><td>$\nabla \cdot \mathbf{D} = \rho$</td><td>Charge is the source of D</td></tr>
-            <tr><td>Gauss (magnetic)</td><td>$\nabla \cdot \mathbf{B} = 0$</td><td>No magnetic monopoles — B loops are closed</td></tr>
+            <tr><td>Gauss (magnetic)</td><td>$\nabla \cdot \mathbf{B} = 0$</td><td>No magnetic monopoles: B loops are closed</td></tr>
           </tbody>
         </table>
 
         <div class="insight">
           <div class="insight-label">Maxwell's key contribution</div>
-          <p>The displacement current term $\partial\mathbf{D}/\partial t$ in Ampere's Law was purely theoretical — it predicts that a time-varying E field generates H even without conduction current. This is what allows EM waves to propagate through free space where $\mathbf{J} = 0$. Without it, EM waves cannot exist.</p>
+          <p>The displacement current term $\partial\mathbf{D}/\partial t$ in Ampere's Law was purely theoretical: it predicts that a time-varying E field generates H even without conduction current. This is what allows EM waves to propagate through free space where $\mathbf{J} = 0$. Without it, EM waves cannot exist.</p>
         </div>
 
         <div class="prose">
-          <h3>Wave generation — the feedback loop</h3>
-          <p>The two curl equations work together in a self-sustaining cycle: a time-varying <strong>H</strong> field generates an <strong>E</strong> field (Faraday), and that time-varying <strong>E</strong> field regenerates an <strong>H</strong> field (Ampere). This process repeats, propagating energy outward as a wave — no medium needed.</p>
+          <h3>Wave generation: the feedback loop</h3>
+          <p>The two curl equations work together in a self-sustaining cycle: a time-varying <strong>H</strong> field generates an <strong>E</strong> field (Faraday), and that time-varying <strong>E</strong> field regenerates an <strong>H</strong> field (Ampere). This process repeats, propagating energy outward as a wave: no medium needed.</p>
         </div>
 
         <div class="two-col">
@@ -192,9 +192,9 @@
           <h3>Constitutive relations</h3>
           <p>In simple media the field quantities are linked through material constants:</p>
           <ul>
-            <li>$\mathbf{D} = \epsilon \mathbf{E}$ — permittivity $\epsilon$ ties electric flux density to E-field</li>
-            <li>$\mathbf{B} = \mu \mathbf{H}$ — permeability $\mu$ ties magnetic flux to H-field</li>
-            <li>$\mathbf{J}_c = \sigma \mathbf{E}$ — conductivity $\sigma$ ties conduction current to E-field (Ohm's law in point form)</li>
+            <li>$\mathbf{D} = \epsilon \mathbf{E}$: permittivity $\epsilon$ ties electric flux density to E-field</li>
+            <li>$\mathbf{B} = \mu \mathbf{H}$: permeability $\mu$ ties magnetic flux to H-field</li>
+            <li>$\mathbf{J}_c = \sigma \mathbf{E}$: conductivity $\sigma$ ties conduction current to E-field (Ohm's law in point form)</li>
           </ul>
         </div>
       </div>
@@ -207,9 +207,9 @@
   <div class="topic">
     <div class="topic-header" onclick="toggle(this)">
       <div>
-        <div class="topic-num">02 — Media</div>
+        <div class="topic-num">02 · Media</div>
         <div class="topic-title">Material Properties in EM</div>
-        <div class="topic-preview">Permittivity, permeability, and conductivity — how materials store, concentrate, and dissipate EM energy.</div>
+        <div class="topic-preview">Permittivity, permeability, and conductivity: how materials store, concentrate, and dissipate EM energy.</div>
       </div>
       <div class="tarr">→</div>
     </div>
@@ -224,7 +224,7 @@
           <p>The relative permittivity $\epsilon_r = 1 + \chi_e \geq 1$ for all dielectrics, since polarization always enhances flux density. For glass, $\epsilon_r \approx 4$, which slows the wave to $v_p = c/2$.</p>
 
           <h3>Permeability μ</h3>
-          <p>Permeability measures how much magnetic energy a material can store — analogous to inductance ($L = \Phi/I$). Magnetic materials develop a magnetization vector <strong>M</strong>:</p>
+          <p>Permeability measures how much magnetic energy a material can store, analogous to inductance ($L = \Phi/I$). Magnetic materials develop a magnetization vector <strong>M</strong>:</p>
         </div>
         <div class="mathblock">$$\mathbf{B} = \mu_0(\mathbf{H} + \mathbf{M}) = \mu_0\mu_r \mathbf{H}$$</div>
         <div class="prose">
@@ -235,14 +235,14 @@
 
           <h3>Free space constants</h3>
           <ul>
-            <li>$\epsilon_0 = 8.85 \times 10^{-12}$ F/m — permittivity of free space</li>
-            <li>$\mu_0 = 4\pi \times 10^{-7}$ H/m — permeability of free space</li>
-            <li>$c = 1/\sqrt{\mu_0\epsilon_0} \approx 3\times10^8$ m/s — speed of light in vacuum</li>
+            <li>$\epsilon_0 = 8.85 \times 10^{-12}$ F/m: permittivity of free space</li>
+            <li>$\mu_0 = 4\pi \times 10^{-7}$ H/m: permeability of free space</li>
+            <li>$c = 1/\sqrt{\mu_0\epsilon_0} \approx 3\times10^8$ m/s: speed of light in vacuum</li>
           </ul>
 
           <h3>D and H vs. E and B</h3>
           <ul>
-            <li><strong>D and H</strong> depend only on free charges and free currents — they are material-independent in that sense</li>
+            <li><strong>D and H</strong> depend only on free charges and free currents: they are material-independent in that sense</li>
             <li><strong>E and B</strong> include material response and directly describe force and energy storage</li>
           </ul>
         </div>
@@ -260,9 +260,9 @@
   <div class="topic">
     <div class="topic-header" onclick="toggle(this)">
       <div>
-        <div class="topic-num">03 — Phasors</div>
+        <div class="topic-num">03 · Phasors</div>
         <div class="topic-title">Time-Harmonic (Phasor) Form</div>
-        <div class="topic-preview">Steady-state sinusoidal analysis — replacing ∂/∂t with jω to turn PDEs into algebraic equations.</div>
+        <div class="topic-preview">Steady-state sinusoidal analysis: replacing ∂/∂t with jω to turn PDEs into algebraic equations.</div>
       </div>
       <div class="tarr">→</div>
     </div>
@@ -292,7 +292,7 @@
         </table>
         <div class="insight">
           <div class="insight-label">Why this matters for RF</div>
-          <p>Every RF circuit analysis tool — S-parameters, impedance matching, Smith charts, network analyzers — operates in the phasor (frequency) domain. The phasor form is what makes all of these tractable. VNAs measure $\bar{S}_{ij}(\omega)$ directly.</p>
+          <p>Every RF circuit analysis tool (S-parameters, impedance matching, Smith charts, network analyzers) operates in the phasor (frequency) domain. The phasor form is what makes all of these tractable. VNAs measure $\bar{S}_{ij}(\omega)$ directly.</p>
         </div>
       </div>
     </div>
@@ -304,7 +304,7 @@
   <div class="topic">
     <div class="topic-header" onclick="toggle(this)">
       <div>
-        <div class="topic-num">04 — Propagation</div>
+        <div class="topic-num">04 · Propagation</div>
         <div class="topic-title">Wave Equation &amp; Plane Waves</div>
         <div class="topic-preview">Helmholtz equation, phase velocity, wavelength, intrinsic impedance, and the TEM nature of plane waves.</div>
       </div>
@@ -312,7 +312,7 @@
     </div>
     <div class="topic-body">
       <div class="topic-inner">
-        <div class="viz" id="viz-plane"><canvas id="c-plane" height="200"></canvas><div class="viz-label">TEM plane wave — E (cyan) and H (violet) fields perpendicular, propagating in z</div></div>
+        <div class="viz" id="viz-plane"><canvas id="c-plane" height="200"></canvas><div class="viz-label">TEM plane wave: E (cyan) and H (violet) fields perpendicular, propagating in z</div></div>
 
         <div class="prose">
           <h3>Deriving the wave equation</h3>
@@ -329,10 +329,10 @@
         <div class="prose">
           <h3>Key parameters</h3>
           <ul>
-            <li><span class="kterm">β</span> — phase constant (rad/m): $\beta = 2\pi/\lambda = \omega\sqrt{\mu\epsilon}$</li>
-            <li><span class="kterm">λ</span> — wavelength: distance over which phase changes by $2\pi$ rad</li>
-            <li><span class="kterm">vₚ</span> — phase velocity: $v_p = \omega/\beta = 1/\sqrt{\mu\epsilon} = c/\sqrt{\mu_r\epsilon_r}$</li>
-            <li><span class="kterm">η</span> — intrinsic impedance: ratio of E to H magnitudes, units of Ω</li>
+            <li><span class="kterm">β</span>: phase constant (rad/m): $\beta = 2\pi/\lambda = \omega\sqrt{\mu\epsilon}$</li>
+            <li><span class="kterm">λ</span>: wavelength: distance over which phase changes by $2\pi$ rad</li>
+            <li><span class="kterm">vₚ</span>: phase velocity: $v_p = \omega/\beta = 1/\sqrt{\mu\epsilon} = c/\sqrt{\mu_r\epsilon_r}$</li>
+            <li><span class="kterm">η</span>: intrinsic impedance: ratio of E to H magnitudes, units of Ω</li>
           </ul>
 
           <h3>Intrinsic impedance</h3>
@@ -342,12 +342,12 @@
 
         <div class="prose">
           <h3>TEM waves</h3>
-          <p>Plane waves are <strong>Transverse Electromagnetic (TEM)</strong> — both <strong>E</strong> and <strong>H</strong> are perpendicular to the direction of propagation, and perpendicular to each other. The direction of propagation is given by $\mathbf{E} \times \mathbf{H}$ (Poynting vector direction).</p>
+          <p>Plane waves are <strong>Transverse Electromagnetic (TEM)</strong>: both <strong>E</strong> and <strong>H</strong> are perpendicular to the direction of propagation, and perpendicular to each other. The direction of propagation is given by $\mathbf{E} \times \mathbf{H}$ (Poynting vector direction).</p>
         </div>
 
         <div class="insight">
           <div class="insight-label">Phase analysis</div>
-          <p>The phase of the wave is $(\omega t - \beta z)$. The $\omega t$ term advances phase with time; the $\beta z$ term retards it with distance. To ride a constant-phase surface (move with the wave), you must move at $v_p = \omega/\beta$. A phase shift of $\phi = \beta d$ accumulates over distance $d$ — this is exactly what a VNA measures as $\angle S_{21}$.</p>
+          <p>The phase of the wave is $(\omega t - \beta z)$. The $\omega t$ term advances phase with time; the $\beta z$ term retards it with distance. To ride a constant-phase surface (move with the wave), you must move at $v_p = \omega/\beta$. A phase shift of $\phi = \beta d$ accumulates over distance $d$: this is exactly what a VNA measures as $\angle S_{21}$.</p>
         </div>
       </div>
     </div>
@@ -359,15 +359,15 @@
   <div class="topic">
     <div class="topic-header" onclick="toggle(this)">
       <div>
-        <div class="topic-num">05 — Interfaces</div>
+        <div class="topic-num">05 · Interfaces</div>
         <div class="topic-title">Boundary Conditions</div>
-        <div class="topic-preview">How E and H field components behave at material interfaces — the rules governing reflection and refraction.</div>
+        <div class="topic-preview">How E and H field components behave at material interfaces: the rules governing reflection and refraction.</div>
       </div>
       <div class="tarr">→</div>
     </div>
     <div class="topic-body">
       <div class="topic-inner">
-        <div class="viz" id="viz-boundary"><canvas id="c-boundary" height="160"></canvas><div class="viz-label">Boundary interface — tangential E continuous, normal D discontinuous at surface charge</div></div>
+        <div class="viz" id="viz-boundary"><canvas id="c-boundary" height="160"></canvas><div class="viz-label">Boundary interface: tangential E continuous, normal D discontinuous at surface charge</div></div>
 
         <div class="prose">
           <h3>Derivation approach</h3>
@@ -386,7 +386,7 @@
         </table>
         <div class="insight">
           <div class="insight-label">Why this matters</div>
-          <p>Boundary conditions are what cause reflections at impedance discontinuities in transmission lines, waveguides, and antenna apertures. At a perfect conductor, $E_t = 0$ on the surface (tangential E must be zero), which forces a reflected wave that cancels the tangential field — this is why metals are good reflectors.</p>
+          <p>Boundary conditions are what cause reflections at impedance discontinuities in transmission lines, waveguides, and antenna apertures. At a perfect conductor, $E_t = 0$ on the surface (tangential E must be zero), which forces a reflected wave that cancels the tangential field: this is why metals are good reflectors.</p>
         </div>
       </div>
     </div>
@@ -398,7 +398,7 @@
   <div class="topic">
     <div class="topic-header" onclick="toggle(this)">
       <div>
-        <div class="topic-num">06 — Attenuation</div>
+        <div class="topic-num">06 · Attenuation</div>
         <div class="topic-title">Waves in Lossy Media</div>
         <div class="topic-preview">Complex propagation constant, attenuation, skin effect, loss tangent, and classifying conductors vs. dielectrics.</div>
       </div>
@@ -406,13 +406,13 @@
     </div>
     <div class="topic-body">
       <div class="topic-inner">
-        <div class="viz" id="viz-lossy"><canvas id="c-lossy" height="180"></canvas><div class="viz-label">Attenuated plane wave — exponential amplitude decay e^(−αz) in lossy medium</div></div>
+        <div class="viz" id="viz-lossy"><canvas id="c-lossy" height="180"></canvas><div class="viz-label">Attenuated plane wave: exponential amplitude decay e^(−αz) in lossy medium</div></div>
 
         <div class="prose">
           <h3>Two loss mechanisms</h3>
           <ul>
-            <li><strong>Conduction loss</strong> — free charges driven by E-field create current; resistance dissipates energy as Joule heat ($J_c = \sigma E$)</li>
-            <li><strong>Dielectric loss</strong> — time-varying E-field forces polar molecules to reorient; molecular friction dissipates energy; polarization <strong>P</strong> lags <strong>E</strong></li>
+            <li><strong>Conduction loss</strong>: free charges driven by E-field create current; resistance dissipates energy as Joule heat ($J_c = \sigma E$)</li>
+            <li><strong>Dielectric loss</strong>: time-varying E-field forces polar molecules to reorient; molecular friction dissipates energy; polarization <strong>P</strong> lags <strong>E</strong></li>
           </ul>
 
           <h3>Complex permittivity</h3>
@@ -428,20 +428,20 @@
 
         <div class="prose">
           <ul>
-            <li><span class="kterm">α</span> — attenuation constant (Np/m): controls exponential amplitude decay</li>
-            <li><span class="kterm">β</span> — phase constant (rad/m): controls oscillation phase</li>
+            <li><span class="kterm">α</span>: attenuation constant (Np/m): controls exponential amplitude decay</li>
+            <li><span class="kterm">β</span>: phase constant (rad/m): controls oscillation phase</li>
           </ul>
 
           <h3>Loss tangent</h3>
-          <p>The effective loss tangent compares total loss current to displacement current — it classifies how lossy a material is:</p>
+          <p>The effective loss tangent compares total loss current to displacement current, which classifies how lossy a material is:</p>
         </div>
         <div class="mathblock">$$\tan\delta_\text{eff} = \frac{\sigma_\text{eff}}{\omega\epsilon'} = \frac{\sigma + \omega\epsilon''}{\omega\epsilon'}$$</div>
 
         <table class="sumtable">
           <thead><tr><th>Classification</th><th>Condition</th><th>Behavior</th></tr></thead>
           <tbody>
-            <tr><td>Good dielectric</td><td>$\tan\delta \ll 1$</td><td>Small α — wave propagates with slight attenuation</td></tr>
-            <tr><td>Good conductor</td><td>$\tan\delta \gg 1$</td><td>Large α — wave attenuates rapidly</td></tr>
+            <tr><td>Good dielectric</td><td>$\tan\delta \ll 1$</td><td>Small α: wave propagates with slight attenuation</td></tr>
+            <tr><td>Good conductor</td><td>$\tan\delta \gg 1$</td><td>Large α: wave attenuates rapidly</td></tr>
           </tbody>
         </table>
 
@@ -451,18 +451,18 @@
         </div>
         <div class="mathblock">$$\delta_s = \frac{1}{\alpha} \approx \sqrt{\frac{2}{\omega\mu\sigma}}$$</div>
         <div class="prose">
-          <p>At 1 GHz, skin depth in copper is only ~2 μm. This means RF currents flow only in a thin skin near the conductor surface — the <strong>skin effect</strong>. This is why surface roughness matters at microwave frequencies, and why your PCB copper finish matters above ~1 GHz.</p>
+          <p>At 1 GHz, skin depth in copper is only ~2 μm. This means RF currents flow only in a thin skin near the conductor surface: the <strong>skin effect</strong>. This is why surface roughness matters at microwave frequencies, and why your PCB copper finish matters above ~1 GHz.</p>
         </div>
         <div class="insight">
           <div class="insight-label">Complex intrinsic impedance</div>
-          <p>In a lossy medium, $\eta_c = |\eta_c|e^{j\theta_\eta}$ is complex. This means E and H are no longer in time phase — H lags E by angle $\theta_\eta$. Analogous to an AC circuit with complex impedance where voltage and current are out of phase.</p>
+          <p>In a lossy medium, $\eta_c = |\eta_c|e^{j\theta_\eta}$ is complex. This means E and H are no longer in time phase: H lags E by angle $\theta_\eta$. Analogous to an AC circuit with complex impedance where voltage and current are out of phase.</p>
         </div>
       </div>
     </div>
   </div>
 
   <footer>
-    <span class="ft">Flatrim Dreshaj — Wave Propagation &amp; EM Theory</span>
+    <span class="ft">Flatrim Dreshaj · Wave Propagation &amp; EM Theory</span>
     <a href="index.html" style="font-family:var(--mono);font-size:10px;color:var(--dim);text-decoration:none;">← back to portfolio</a>
   </footer>
 </div>
@@ -510,11 +510,11 @@ function startViz(canvasId, drawFn) {
   frame2();
 }
 
-/* Maxwell viz — E and H wave propagating right */
+/* Maxwell viz: E and H wave propagating right */
 function drawMaxwell(ctx2, W, H, t2){
   var cx=H/2;
   ctx2.lineWidth=1.5;
-  // E field — vertical, cyan
+  // E field: vertical, cyan
   ctx2.strokeStyle='#00e5ffaa';
   ctx2.beginPath();
   for(var x=0;x<W;x++){
@@ -523,7 +523,7 @@ function drawMaxwell(ctx2, W, H, t2){
     x===0?ctx2.moveTo(x,y):ctx2.lineTo(x,y);
   }
   ctx2.stroke();
-  // H field — perpendicular (drawn offset to suggest depth), violet
+  // H field: perpendicular (drawn offset to suggest depth), violet
   ctx2.strokeStyle='#7c4dffaa';
   ctx2.beginPath();
   for(var x=0;x<W;x++){
