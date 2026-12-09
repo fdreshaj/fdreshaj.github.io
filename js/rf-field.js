@@ -140,7 +140,7 @@
   }
 
   // The cursor disc and drawn walls are soft-edged conductors: each cell has a strength s in
-  // 0..1 and E is scaled by (1 - s) after every update — s = 1 is a perfect conductor, smaller s a
+  // 0..1 and E is scaled by (1 - s) after every update; s = 1 is a perfect conductor, smaller s a
   // lossy, partly reflecting sheet. Tapering s over ~1.5 cells at the edges keeps a moving or
   // fading boundary from exciting grid-scale (checkerboard) noise the way a hard edge does.
   function buildSoft() {
@@ -579,7 +579,7 @@
     var dopMHz = dopAvg * 10000;   // carrier labelled 10 GHz
     read.amp.textContent = (20 * Math.log10(ampAvg + 1e-9)).toFixed(1) + ' dB';
     read.ph.textContent = ((phAvg * 180) / Math.PI).toFixed(0) + '°';
-    read.dop.textContent = state.mode !== 0 ? '—' : Math.abs(dopMHz) < 5 ? '0 MHz'
+    read.dop.textContent = state.mode !== 0 ? 'n/a' : Math.abs(dopMHz) < 5 ? '0 MHz'
       : Math.abs(dopMHz) >= 1000 ? (dopMHz / 1000).toFixed(2) + ' GHz' : dopMHz.toFixed(0) + ' MHz';
     read.mode.textContent = MODES[state.mode];
   }
